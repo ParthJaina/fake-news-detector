@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FakeShield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────── -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">🛡️</div>
+      <div class="logo-text">
+        <span class="logo-name">FakeShield</span>
+        <span class="logo-tagline">Fake News Detector</span>
+      </div>
+    </div>
+    <div class="status-dot" id="statusDot" title="Ready"></div>
+  </header>
+
+  <!-- ── Domain Warning Banner ───────────────────────────── -->
+  <div class="domain-banner" id="domainBanner" style="display:none;">
+    <span class="domain-icon">🚨</span>
+    <div class="domain-text">
+      <strong>Unreliable Source Detected</strong>
+      <span id="domainName">This site is flagged as unreliable.</span>
+    </div>
+  </div>
+
+  <!-- ── Main Body ────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- Before Scan -->
+    <div id="idleState" class="state-panel">
+      <div class="idle-graphic">
+        <div class="idle-shield">🛡️</div>
+        <div class="idle-rings">
+          <div class="ring ring1"></div>
+          <div class="ring ring2"></div>
+          <div class="ring ring3"></div>
+        </div>
+      </div>
+      <p class="idle-title">Ready to Scan</p>
+      <p class="idle-desc">Click the button below to analyze this page for fake news, clickbait, and misinformation.</p>
+    </div>
+
+    <!-- Scanning Animation -->
+    <div id="scanningState" class="state-panel" style="display:none;">
+      <div class="scanning-anim">
+        <div class="scan-bar"></div>
+        <div class="scan-icon">🔍</div>
+      </div>
+      <p class="scanning-title">Analyzing Page…</p>
+      <p class="scanning-desc">Checking content for suspicious patterns</p>
+    </div>
+
+    <!-- Results -->
+    <div id="resultsState" class="state-panel" style="display:none;">
+
+      <!-- Score Ring -->
+      <div class="score-section">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 100 100">
+            <circle class="ring-bg" cx="50" cy="50" r="40"/>
+            <circle class="ring-fill" id="ringFill" cx="50" cy="50" r="40"
+              stroke-dasharray="251.2"
+              stroke-dashoffset="251.2"
+              transform="rotate(-90 50 50)"/>
+          </svg>
+          <div class="score-inner">
+            <span class="score-number" id="scoreNumber">0</span>
+            <span class="score-label" id="scoreLabel">Safe</span>
+          </div>
+        </div>
+        <div class="score-verdict">
+          <p class="verdict-title" id="verdictTitle">Page is Safe</p>
+          <p class="verdict-sub" id="verdictSub">No suspicious content found.</p>
+        </div>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <div class="stat-card stat-total">
+          <span class="stat-icon">📄</span>
+          <span class="stat-num" id="statTotal">0</span>
+          <span class="stat-lbl">Checked</span>
+        </div>
+        <div class="stat-card stat-high">
+          <span class="stat-icon">🔴</span>
+          <span class="stat-num" id="statHigh">0</span>
+          <span class="stat-lbl">High Risk</span>
+        </div>
+        <div class="stat-card stat-medium">
+          <span class="stat-icon">🟡</span>
+          <span class="stat-num" id="statMedium">0</span>
+          <span class="stat-lbl">Suspicious</span>
+        </div>
+        <div class="stat-card stat-low">
+          <span class="stat-icon">🔵</span>
+          <span class="stat-num" id="statLow">0</span>
+          <span class="stat-lbl">Clickbait</span>
+        </div>
+      </div>
+
+      <!-- Toggle Highlights -->
+      <div class="toggle-row">
+        <span class="toggle-label">Show highlights on page</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggleHighlights" checked />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Flagged Snippets -->
+      <div id="snippetSection" class="snippet-section" style="display:none;">
+        <p class="snippet-header">Flagged Content</p>
+        <div id="snippetList" class="snippet-list"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Action Buttons ────────────────────────────────────── -->
+  <footer class="footer">
+    <button class="btn btn-primary" id="scanBtn">
+      <span class="btn-icon">🔍</span>
+      <span>Scan This Page</span>
+    </button>
+    <button class="btn btn-secondary" id="clearBtn" style="display:none;">
+      <span class="btn-icon">✕</span>
+      <span>Clear</span>
+    </button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

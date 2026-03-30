@@ -1,0 +1,221 @@
+/* ============================================================
+   FakeShield – Injected Highlight Styles (content.css)
+   ============================================================ */
+
+/* ── Highlight wrappers ─────────────────────────────────── */
+.fakeshield-highlight {
+  position: relative;
+  border-radius: 6px;
+  margin: 4px 0;
+  transition: all 0.2s ease;
+}
+
+.fakeshield-high {
+  outline: 2px solid rgba(239, 68, 68, 0.7) !important;
+  background: rgba(239, 68, 68, 0.08) !important;
+  border-left: 4px solid #ef4444 !important;
+  padding-left: 8px !important;
+}
+
+.fakeshield-medium {
+  outline: 2px solid rgba(245, 158, 11, 0.7) !important;
+  background: rgba(245, 158, 11, 0.08) !important;
+  border-left: 4px solid #f59e0b !important;
+  padding-left: 8px !important;
+}
+
+.fakeshield-low {
+  outline: 2px solid rgba(99, 102, 241, 0.5) !important;
+  background: rgba(99, 102, 241, 0.06) !important;
+  border-left: 4px solid #6366f1 !important;
+  padding-left: 8px !important;
+}
+
+/* ── Badges ──────────────────────────────────────────────── */
+.fakeshield-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px;
+  padding: 3px 10px !important;
+  border-radius: 20px !important;
+  margin-top: 6px !important;
+  margin-bottom: 2px !important;
+  cursor: default;
+  user-select: none;
+  line-height: 1.4 !important;
+  vertical-align: middle;
+}
+
+.fakeshield-badge-high {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4) !important;
+}
+
+.fakeshield-badge-medium {
+  background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4) !important;
+}
+
+.fakeshield-badge-low {
+  background: linear-gradient(135deg, #6366f1, #4f46e5) !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35) !important;
+}
+
+/* ── Tooltip ──────────────────────────────────────────────── */
+.fakeshield-tooltip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 2147483647;
+  background: #1e1e2e !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+  min-width: 260px;
+  max-width: 340px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  color: #e2e8f0 !important;
+  backdrop-filter: blur(12px);
+}
+
+.fakeshield-highlight:hover .fakeshield-tooltip,
+.fakeshield-badge:hover + .fakeshield-tooltip,
+.fakeshield-badge:focus + .fakeshield-tooltip {
+  display: block;
+  animation: fakeshield-fadein 0.15s ease;
+}
+
+@keyframes fakeshield-fadein {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fakeshield-tooltip-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 10px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.fakeshield-tooltip-header strong {
+  font-size: 13px !important;
+  color: #f8fafc !important;
+  font-weight: 700 !important;
+}
+
+.fakeshield-tooltip-risk {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  border-radius: 20px !important;
+}
+
+.fakeshield-tooltip-risk-high {
+  background: rgba(239,68,68,0.2) !important;
+  color: #f87171 !important;
+}
+.fakeshield-tooltip-risk-medium {
+  background: rgba(245,158,11,0.2) !important;
+  color: #fbbf24 !important;
+}
+.fakeshield-tooltip-risk-low {
+  background: rgba(99,102,241,0.2) !important;
+  color: #a5b4fc !important;
+}
+
+.fakeshield-issues {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+.fakeshield-issue {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  font-size: 12px !important;
+  color: #cbd5e1 !important;
+  line-height: 1.4 !important;
+}
+
+.fakeshield-issue span {
+  word-break: break-word;
+  max-width: 280px;
+}
+
+/* ── Domain Alert Banner ────────────────────────────────── */
+#fakeshield-domain-alert {
+  all: initial;
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  background: #1e1e2e !important;
+  color: #fff !important;
+  padding: 12px 24px !important;
+  border-bottom: 3px solid #ef4444 !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  z-index: 2147483647 !important;
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4) !important;
+  animation: fakeshield-slidedown 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes fakeshield-slidedown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+.fakeshield-alert-icon {
+  font-size: 24px !important;
+  flex-shrink: 0 !important;
+}
+
+.fakeshield-alert-content {
+  flex: 1 !important;
+}
+
+.fakeshield-alert-content strong {
+  display: block !important;
+  font-size: 14px !important;
+  color: #ef4444 !important;
+  font-weight: 800 !important;
+  margin-bottom: 2px !important;
+}
+
+.fakeshield-alert-content p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  color: #cbd5e1 !important;
+  opacity: 0.9 !important;
+}
+
+.fakeshield-alert-close {
+  background: transparent !important;
+  border: none !important;
+  color: #8b95a9 !important;
+  font-size: 18px !important;
+  cursor: pointer !important;
+  padding: 8px !important;
+  transition: color 0.2s !important;
+}
+
+.fakeshield-alert-close:hover {
+  color: #fff !important;
+}
